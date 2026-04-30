@@ -1,0 +1,119 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Briefcase, Users, FileText, Award, Search, Upload, MessageCircle } from 'lucide-react';
+
+export default function TalentBridgeWebsite() {
+  const services = [
+    { icon: Briefcase, title: 'Job Placement', desc: 'Connect with the right opportunities based on your skills and experience.' },
+    { icon: FileText, title: 'Resume Optimization', desc: 'Professional resume reviews that improve your chances of selection.' },
+    { icon: Award, title: 'Interview Preparation', desc: 'Mock interviews, expert tips, and personalized coaching.' },
+    { icon: Users, title: 'Recruitment Solutions', desc: 'Quality candidate sourcing for recruiters and employers.' },
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white text-slate-800">
+      <section className="px-6 py-20 text-center">
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-5xl font-bold mb-6"
+        >
+          TalentBridge
+        </motion.h1>
+        <p className="text-xl max-w-3xl mx-auto mb-8">
+          Connecting Talent with Opportunity. Helping candidates get hired and enabling recruiters to find the right talent faster.
+        </p>
+        <div className="flex flex-wrap justify-center gap-4">
+          <Button size="lg">Upload Resume</Button>
+          <Button size="lg" variant="outline">Hire Talent</Button>
+        </div>
+      </section>
+
+      <section className="px-6 py-16 max-w-7xl mx-auto">
+        <h2 className="text-3xl font-semibold text-center mb-12">Our Services</h2>
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {services.map((service, index) => {
+            const Icon = service.icon;
+            return (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              <Card className="rounded-2xl shadow-lg h-full">
+                <CardContent className="p-6 text-center">
+                  <Icon className="mx-auto mb-4 h-12 w-12" />
+                  <h3 className="text-xl font-semibold mb-3">{service.title}</h3>
+                  <p>{service.desc}</p>
+                </CardContent>
+              </Card>
+            </motion.div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="bg-white py-16 px-6">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-8 text-center">
+          <Card className="rounded-2xl shadow-md">
+            <CardContent className="p-8">
+              <Upload className="mx-auto mb-4 h-10 w-10" />
+              <h3 className="text-2xl font-semibold mb-2">Upload Resume</h3>
+              <p>Submit your profile in minutes and get discovered by recruiters.</p>
+            </CardContent>
+          </Card>
+          <Card className="rounded-2xl shadow-md">
+            <CardContent className="p-8">
+              <Search className="mx-auto mb-4 h-10 w-10" />
+              <h3 className="text-2xl font-semibold mb-2">Get Matched</h3>
+              <p>We connect you with relevant job opportunities and recruiters.</p>
+            </CardContent>
+          </Card>
+          <Card className="rounded-2xl shadow-md">
+            <CardContent className="p-8">
+              <Award className="mx-auto mb-4 h-10 w-10" />
+              <h3 className="text-2xl font-semibold mb-2">Get Hired</h3>
+              <p>Prepare confidently and land the right role faster.</p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      <section className="px-6 py-16 bg-blue-50">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-3xl font-semibold text-center mb-10">Get Started Today</h2>
+          <Card className="rounded-2xl shadow-xl">
+            <CardContent className="p-8 space-y-4">
+              <div className="grid md:grid-cols-2 gap-4">
+                <Input placeholder="Full Name" />
+                <Input placeholder="Email Address" />
+              </div>
+              <div className="grid md:grid-cols-2 gap-4">
+                <Input placeholder="Phone Number" />
+                <Input placeholder="Current Job Title" />
+              </div>
+              <Textarea placeholder="Tell us about your experience, skills, or hiring needs..." rows={5} />
+              <div className="flex flex-wrap gap-4">
+                <Button className="flex-1">Submit Profile</Button>
+                <Button variant="outline" className="flex-1">
+                  <MessageCircle className="mr-2 h-4 w-4" /> WhatsApp Us
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      <footer className="bg-slate-900 text-white py-10 px-6 text-center">
+        <h3 className="text-2xl font-semibold mb-2">TalentBridge</h3>
+        <p className="mb-4">Your trusted partner in career growth and talent acquisition.</p>
+        <p className="text-sm text-slate-400">© 2026 TalentBridge. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
